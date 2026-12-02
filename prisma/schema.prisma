@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  role      String   @default("RESIDENT") // RESIDENT | VOLUNTEER | ADMIN
+  createdAt DateTime @default(now())
+}
+
+model CommunityClass {
+  id              String            @id @default(cuid())
+  title           String
+  description     String
+  category        String
+  schedule        String
+  location        String
+  capacity        Int               @default(20)
+  instructorName  String
+  instructorEmail String
+  equipment       String            @default("")
+  qualifications  String            @default("")
+  createdAt       DateTime          @default(now())
+  enrollments     ClassEnrollment[]
+}
+
+model ClassEnrollment {
+  id               String         @id @default(cuid())
+  classId          String
+  communityClass   CommunityClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  participantName  String
+  participantEmail String
+  accommodations   String         @default("")
+  createdAt        DateTime       @default(now())
+
+  @@unique([classId, participantEmail])
+}
+
+model CommunityEvent {
+  id            String              @id @default(cuid())
+  title         String
+  category      String
+  startAt       DateTime
+  endAt         DateTime
+  location      String
+  maxCapacity   Int                 @default(100)
+  description   String
+  createdAt     DateTime            @default(now())
+  registrations EventRegistration[]
+}
+
+model EventRegistration {
+  id             String         @id @default(cuid())
+  eventId        String
+  communityEvent CommunityEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  attendeeName   String
+  attendeeEmail  String
+  attendeeCount  Int            @default(1)
+  accommodations String         @default("")
+  createdAt      DateTime       @default(now())
+}
+
+model RoomBooking {
+  id              String   @id @default(cuid())
+  roomName        String
+  date            String
+  timeSlot        String
+  rateType        String
+  hourlyRateCents Int
+  hours           Int      @default(4)
+  equipmentRental Boolean  @default(false)
+  cateringService Boolean  @default(false)
+  totalCents      Int
+  status          String   @default("PENDING_PAYMENT") // PENDING_PAYMENT | CONFIRMED | CANCELLED
+  requesterName   String
+  requesterEmail  String
+  createdAt       DateTime @default(now())
+}
+
+model ShuttleRoute {
+  id             String               @id @default(cuid())
+  routeCode      String               @unique
+  name           String
+  description    String
+  operatingHours String
+  status         String               @default("Active")
+  serviceStatus  String               @default("On Time")
+  capacity       Int                  @default(14)
+  etaNote        String               @default("Next departure in 15 mins")
+  requests       ShuttleRideRequest[]
+  shifts         DriverShift[]
+}
+
+model ShuttleRideRequest {
+  id                 String       @id @default(cuid())
+  routeId            String
+  route              ShuttleRoute @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  pickupLocation     String
+  dropoffLocation    String
+  departureDate      String
+  departureTime      String
+  requesterName      String
+  requesterEmail     String
+  accessibilityNotes String       @default("")
+  status             String       @default("SCHEDULED")
+  createdAt          DateTime     @default(now())
+}
+
+model DriverShift {
+  id               String       @id @default(cuid())
+  routeId          String
+  route            ShuttleRoute @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  driverName       String
+  driverEmail      String
+  shiftWindow      String
+  maxCapacity      Int          @default(12)
+  availabilityNote String       @default("")
+  accepted         Boolean      @default(false)
+  updatedAt        DateTime     @updatedAt
+}
+
+model HomeCareRequest {
+  id                     String   @id @default(cuid())
+  serviceType            String
+  date                   String
+  timeSlot               String
+  address                String
+  notes                  String   @default("")
+  requesterName          String
+  requesterEmail         String
+  status                 String   @default("OPEN") // OPEN | ACCEPTED | COMPLETED
+  assignedVolunteerName  String?
+  assignedVolunteerEmail String?
+  createdAt              DateTime @default(now())
+}
+
+model CareFeedback {
+  id         String   @id @default(cuid())
+  rating     Int
+  comments   String
+  authorName String   @default("Community Member")
+  createdAt  DateTime @default(now())
+}
+
+model Donation {
+  id            String   @id @default(cuid())
+  amountCents   Int
+  frequency     String   @default("ONE_TIME") // ONE_TIME | MONTHLY
+  campaign      String   @default("Community Center")
+  isAnonymous   Boolean  @default(false)
+  donorName     String
+  donorEmail    String
+  status        String   @default("PENDING_PAYMENT") // PENDING_PAYMENT | COMPLETED
+  receiptNumber String?
+  createdAt     DateTime @default(now())
+}
+
+model PaymentTransaction {
+  id            String   @id @default(cuid())
+  purpose       String
+  referenceType String   @default("GENERAL") // DONATION | RENTAL | GENERAL
+  referenceId   String?
+  amountCents   Int
+  feeCents      Int
+  totalCents    Int
+  cardLast4     String
+  billingZip    String
+  txCode        String   @unique
+  status        String   @default("PAID")
+  createdAt     DateTime @default(now())
+}

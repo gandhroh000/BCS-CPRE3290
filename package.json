@@ -1,7 +1,38 @@
 {
+  "name": "best-community-service",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run",
+    "db:push": "prisma db push",
+    "db:seed": "npx tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@opencode/cli": "^2.2.0",
-    "opencode-ai": "^1.19.6"
+    "@prisma/client": "^6.6.0",
+    "lucide-react": "^0.487.0",
+    "next": "^15.3.1",
+    "opencode-ai": "^1.19.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^15.3.1",
+    "postcss": "^8.5.3",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
   },
   "allowScripts": {
     "@opencode/cli@2.2.0": true,
