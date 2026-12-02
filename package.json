@@ -36,6 +36,10 @@
   },
   "allowScripts": {
     "@opencode/cli@2.2.0": true,
-    "opencode-ai@1.19.6": true
+    "opencode-ai@1.19.6": true,
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "prisma": true,
+    "esbuild": true
   }
 }
