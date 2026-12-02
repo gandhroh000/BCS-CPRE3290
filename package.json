@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@opencode/cli": "^2.2.0",
+    "opencode-ai": "^1.19.6"
+  },
+  "allowScripts": {
+    "@opencode/cli@2.2.0": true,
+    "opencode-ai@1.19.6": true
+  }
+}
