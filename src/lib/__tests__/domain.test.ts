@@ -5,7 +5,7 @@ import {
   isRoomSlotTaken,
   maskAnonymousDonation,
 } from "../domain";
-import { parseSessionCookie } from "../auth";
+import { parseSessionCookie } from "../auth-shared";
 
 describe("Best Community Service domain rules (SRS §4 & §5.3)", () => {
   it("calculates itemized room rental quote with equipment, catering, and 10% tax", () => {

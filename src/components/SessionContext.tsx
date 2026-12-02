@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { SessionUser, UserRole } from "@/lib/auth";
+import type { SessionUser, UserRole } from "@/lib/auth-shared";
 
 interface SessionContextValue {
   user: SessionUser;

@@ -21,7 +21,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useSession } from "./SessionContext";
-import type { UserRole } from "@/lib/auth";
+import type { UserRole } from "@/lib/auth-shared";
 
 const SEARCH_DIRECTORY = [
   { label: "Home Dashboard", href: "/", category: "Navigation", keywords: "home overview dashboard hub" },

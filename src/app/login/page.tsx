@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HandHeart, Eye, EyeOff, ArrowLeft } from "lucide-react";
-import { DEMO_ACCOUNTS, type UserRole } from "@/lib/auth";
+import { DEMO_ACCOUNTS, type UserRole } from "@/lib/auth-shared";
 import { useSession } from "@/components/SessionContext";
 
 export default function LoginPage() {
