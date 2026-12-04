@@ -1,6 +1,7 @@
 # Figma Prototype Status (BCS-Prototype)
 
 ## Context
+- Figma Prototype Design: https://www.figma.com/proto/mxgGlxmSp7jfIVrhvnK7bm/BCS-Prototype?node-id=3-3&t=4C99XOCm9atwc5EH-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A3&show-proto-sidebar=1 
 - **Design file (editable target)**: [BCS-Prototype](https://www.figma.com/design/mxgGlxmSp7jfIVrhvnK7bm/BCS-Prototype?node-id=0-1)
   - `fileKey`: `mxgGlxmSp7jfIVrhvnK7bm`, Page: `Page 1` (`0:1`)
 - **Site/reference file (inaccessible via MCP)**: `j6qUEkWWdAEEOaSKo6dmdv` - access denied; Phase 2 parity skipped. User stated interactions are rectangles going to different images/views.
